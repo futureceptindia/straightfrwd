@@ -1,7 +1,7 @@
 (function(){
   var d=document;d.documentElement.classList.add('js');
   if(window.LOGO_SVG) d.getElementById('logo').innerHTML=window.LOGO_SVG;
-  var items=[['High protein','i-soya'],['Chocolate','i-cocoa'],['No added sugar','i-pea'],['Mango','i-mango'],['High fibre','i-rice'],['Kulfi','i-kulfi'],['Kashmiri Kahwa','i-saffron'],['Ginger','i-ginger'],['Tulsi','i-tulsi'],['Lemon','i-lemon']];
+  var items=[['High protein','i-soya'],['No added sugar','i-pea'],['High fibre','i-rice'],['Plant protein','i-cocoa'],['Vitamins & minerals','i-mango'],['Tastes like a treat','i-kulfi'],['Launching soon','i-tulsi']];
   var h=items.map(function(x){return '<span>'+x[0]+'</span><svg><use href="#'+x[1]+'"/></svg>';}).join('');
   d.getElementById('trk').innerHTML=h+h;
   var art=d.getElementById('art'),els=[].slice.call(art.querySelectorAll('[data-d]'));
