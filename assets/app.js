@@ -8,7 +8,7 @@ const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="327.61 254.69
 </svg>`;
 
 function logo(size, color, tagline){
-  return `<a href="index.html" class="logo ${size==='lg'?'lg':''}" style="color:${color}" aria-label="StraightFrwd">
+  return `<a href="/" class="logo ${size==='lg'?'lg':''}" style="color:${color}" aria-label="StraightFrwd">
     <span class="mark">${LOGO_SVG}</span>${tagline?`<small>Nutrition,<br>Made Easy</small>`:''}
   </a>`;
 }
@@ -110,7 +110,7 @@ function fullName(p){ return `${p.name} ${isProtein(p.id) ? 'Protein Powder' : '
 /* --- catalogue card --- */
 function card(p){
   const sachet = !isProtein(p.id);
-  return `<a class="card" href="product.html#${p.id}">
+  return `<a class="card" href="/product#${p.id}">
     ${p.real ? `<div class="shot"><img src="assets/img/${p.shot}.jpg" alt=""></div>` : packshot(p,{small:true})}
     <span class="pill" style="align-self:flex-start;margin-bottom:10px;${p.tag?'':'visibility:hidden'}">${p.tag||'–'}</span>
     <h3>${fullName(p)}</h3>
@@ -160,23 +160,23 @@ const ICON_PROTEIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const ICON_HERBAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4"/></svg>';
 function megaCol(title, href, icon, items, sub){
   return `<div class="mega-col"><a class="mega-head" href="${href}"><i class="mega-ic">${icon}</i><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span></a>
-    <div class="mega-list">${items.map(p=>`<a class="mega-item" href="product.html#${p.id}"><img src="assets/img/${p.shot}.jpg" alt="" loading="lazy"><span>${p.name}</span></a>`).join('')}</div></div>`;
+    <div class="mega-list">${items.map(p=>`<a class="mega-item" href="/product#${p.id}"><img src="assets/img/${p.shot}.jpg" alt="" loading="lazy"><span>${p.name}</span></a>`).join('')}</div></div>`;
 }
 function chrome(page){
-  const nav = [['index.html','Home'],['products.html','Products'],
-               ['about-v3.html','About'],['contact.html','Contact']];
+  const nav = [['/','Home'],['/products','Products'],
+               ['about-v3.html','About'],['/contact','Contact']];
   document.body.insertAdjacentHTML('afterbegin', `
   <div class="announce">Nutrition, Made Easy &nbsp;·&nbsp; <b>Plant protein &amp; herbal mixes</b></div>
   <header class="site"><div class="wrap bar">
     ${logo('', 'var(--brown)', false)}
     <nav id="siteNav">${nav.map(([h,l])=>{
       const cur = h===page?'aria-current="page"':'';
-      if(h!=='products.html') return `<a href="${h}" ${cur}>${l}</a>`;
+      if(h!=='/products') return `<a href="${h}" ${cur}>${l}</a>`;
       return `<div class="navdd"><a href="${h}" ${cur} aria-haspopup="true">${l}<i class="caret" aria-hidden="true"></i></a>
-        <div class="navdd-menu mega">${megaCol('Protein','products.html#protein',ICON_PROTEIN,PROTEIN,'')}${megaCol('Herbal Drinks','products.html#herbal',ICON_HERBAL,ENERGY,'')}</div></div>`;
+        <div class="navdd-menu mega">${megaCol('Protein','/products#protein',ICON_PROTEIN,PROTEIN,'')}${megaCol('Herbal Drinks','/products#herbal',ICON_HERBAL,ENERGY,'')}</div></div>`;
     }).join('')}</nav>
     <span class="sp"></span>
-    <a class="btn sm" href="products.html">See Our Products</a>
+    <a class="btn sm" href="/products">See Our Products</a>
     <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
       <span></span><span></span><span></span>
     </button>
@@ -208,8 +208,8 @@ function chrome(page){
         <p>Protein and herbal mixes from Shiv Protein Private Limited, part of Shiv Group. Over twenty years with soya.</p>
         <div class="socials">${SOCIALS}</div>
       </div>
-      <div><h4>Products</h4><a href="products.html">Daily Protein</a><a href="products.html">Herbal Drinks</a><a href="science.html">What's Inside</a></div>
-      <div><h4>Company</h4><a href="about.html">Our Story</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></div>
+      <div><h4>Products</h4><a href="/products">Daily Protein</a><a href="/products">Herbal Drinks</a><a href="science.html">What's Inside</a></div>
+      <div><h4>Company</h4><a href="/about">Our Story</a><a href="faq.html">FAQs</a><a href="/contact">Contact</a></div>
       <div><h4>Talk to us</h4>
         <a href="tel:+919672227666" class="plain big">+91 96722 27666</a>
         <a href="https://wa.me/919057119000" class="plain big">WhatsApp 90571 19000</a>

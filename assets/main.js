@@ -45,8 +45,8 @@ var SF = {
   if (nav) window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 10); }, {passive:true});
 
   /* active nav */
-  var pg = (location.pathname.split('/').pop() || 'index.html');
-  var key = {'products.html':'products','product.html':'products','about.html':'about','contact.html':'contact'}[pg];
+  var pg = ('/'+(location.pathname.split('/').pop()||'').replace(/\.html$/,'').replace(/^index$/,''));
+  var key = {'/products':'products','/product':'products','/about':'about','/contact':'contact'}[pg];
   if (key) document.querySelectorAll('[data-nav="'+key+'"]').forEach(function(a){ a.setAttribute('aria-current','page'); });
 
   /* mobile menu */
@@ -73,7 +73,7 @@ var SF = {
       var sizes = '';
       var sib = isP ? SF.protein : ['kahwa','ginger','tulsi','lemon'];
       var switcher = '<nav class="flav-switch" aria-label="Choose flavour">'+sib.map(function(k){ var o = SF.items[k];
-        return '<a class="flav-pill'+(k===id?' on':'')+'" href="product.html#'+k+'"'+(k===id?' aria-current="true"':'')+' style="--dot:'+o.accent+'"><svg class="'+o.col+'" aria-hidden="true"><use href="#'+o.ill+'"/></svg>'+o.name+'</a>'; }).join('')+'</nav>';
+        return '<a class="flav-pill'+(k===id?' on':'')+'" href="/product#'+k+'"'+(k===id?' aria-current="true"':'')+' style="--dot:'+o.accent+'"><svg class="'+o.col+'" aria-hidden="true"><use href="#'+o.ill+'"/></svg>'+o.name+'</a>'; }).join('')+'</nav>';
       var nut = [['Energy','200.3 kcal'],['Protein','22.5 g'],['Carbohydrate','13 g'],['Total sugars','1.12 g'],['Added sugars','0 g'],['Dietary fibre','4.4 g'],['Total fat','5.5 g'],['Saturated fat','1.36 g']];
       var numHtml = isP
         ? '<div class="nut"><h2 class="nut-h">Nutrition facts</h2><p class="nut-sub">Per 50 g serving.</p><table><tbody>'+
@@ -95,7 +95,7 @@ var SF = {
             '<div class="thumbs">'+gallery+'</div>'+
           '</div>'+
           '<div class="pdp-copy">'+
-            switcher+'<p class="crumbs"><a href="products.html">Products</a> / <a href="products.html#'+(isP?'protein':'herbal')+'">'+p.kind+'</a></p>'+
+            switcher+'<p class="crumbs"><a href="/products">Products</a> / <a href="/products#'+(isP?'protein':'herbal')+'">'+p.kind+'</a></p>'+
             '<h1>'+p.name+'</h1>'+
             '<p class="pdp-kind" style="--accent:'+p.accent+'">'+p.kind+'</p>'+
             '<p class="hand pdp-note">"'+p.note+'"</p>'+
@@ -104,7 +104,7 @@ var SF = {
                 return st.url ? '<a class="store" href="'+st.url+'" target="_blank" rel="noopener">'+st.name+' <span aria-hidden="true">&#x23E9;</span></a>'
                               : '<span class="store soon" title="Link coming soon">'+st.name+' <small>soon</small></span>';
               }).join('')+'</div><p class="buy-note">Store links go live as each listing launches. Ratings and reviews will be on each app\'s listing.</p></div>'+
-            '<div class="pdp-cta"><a class="link-doodle" href="products.html">All products</a></div>'+
+            '<div class="pdp-cta"><a class="link-doodle" href="/products">All products</a></div>'+
             numHtml +
             '<div class="paccs">'+accs+'</div>'+
           '</div>'+
@@ -125,7 +125,7 @@ var SF = {
       var others = document.getElementById('others');
       if (others) others.innerHTML = Object.keys(SF.items).filter(function(k){return k!==id;}).map(function(k,i){
         var o = SF.items[k];
-        return '<a class="other" href="product.html#'+k+'" style="--tilt:'+(i%2?'1.5deg':'-1.5deg')+'"><span class="sticker"><img src="assets/img/'+o.shot+'" alt="" loading="lazy"></span>'+(k==='tulsi'?'<span class="o-tag">New</span>':'')+'<span class="o-name">'+o.name+'</span><span class="o-kind">'+o.kind+'</span></a>';
+        return '<a class="other" href="/product#'+k+'" style="--tilt:'+(i%2?'1.5deg':'-1.5deg')+'"><span class="sticker"><img src="assets/img/'+o.shot+'" alt="" loading="lazy"></span>'+(k==='tulsi'?'<span class="o-tag">New</span>':'')+'<span class="o-name">'+o.name+'</span><span class="o-kind">'+o.kind+'</span></a>';
       }).join('');
       if (render.ran) window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
       render.ran = true;
