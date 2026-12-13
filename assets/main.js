@@ -14,17 +14,17 @@ var SF = {
             note:'Cardamom and pistachio.', shot:'pack-kulfi2.jpg',
             gallery:[['pack-kulfi2.jpg','Kulfi sachet and box'],['lsp-kulfi-hand.jpg','Holding a Kulfi sachet'],['slide-c-comp2.jpg','Four plant ingredients: soya protein isolate, pea protein, soya fibre, brown rice protein'],['slide-k-mix.jpg','50 g powder into 250 ml water'],['slide-howto.jpg','How to make it'],['lsp-kulfi.jpg','Kulfi sachet with a kulfi shake']]},
     kahwa: {name:'Kashmiri Kahwa', kind:'Herbal Drink', ill:'i-saffron', col:'c-brown', accent:'#8a2f3c',
-            note:'Saffron and almond.', shot:'sachet-kahwa.jpg',
-            gallery:[['energy-kahwa.jpg','A cup of kahwa with saffron and cinnamon'],['hero-4.jpg','Steaming kahwa on a wooden table'],['sachet-kahwa.jpg','Kashmiri Kahwa sachet']]},
+            note:'Saffron and almond.', shot:'amz-kahwa-1.jpg',
+            gallery:[['energy-kahwa.jpg','A cup of kahwa with saffron and cinnamon'],['hero-4.jpg','Steaming kahwa on a wooden table'],['amz-kahwa-1.jpg','Kashmiri Kahwa herbal drink 50 g pouch'],['amz-kahwa-2.jpg','Kashmiri Kahwa: 50 g pouch, 50 cups, 1 g per cup'],['amz-kahwa-4.jpg','Ready in a minute: 1 g, 150 ml hot water, stir'],['amz-kahwa-6.jpg','A cup of Kashmiri Kahwa beside the pouch']]},
     ginger:{name:'Ginger', kind:'Herbal Drink', ill:'i-ginger', col:'c-brown', accent:'#c08a1e',
-            note:'Sharp and warming.', shot:'sachet-ginger.jpg',
-            gallery:[['energy-ginger.jpg','A cup of ginger tea with fresh ginger'],['sachet-ginger.jpg','Ginger sachet']]},
+            note:'Sharp and warming.', shot:'amz-ginger-1.jpg',
+            gallery:[['energy-ginger.jpg','A cup of ginger tea with fresh ginger'],['amz-ginger-1.jpg','Ginger herbal drink 50 g pouch'],['amz-ginger-2.jpg','Ginger: 50 g pouch, 50 cups, 1 g per cup'],['amz-ginger-4.jpg','Ready in a minute: 1 g, 150 ml hot water, stir'],['amz-ginger-6.jpg','A cup of Ginger beside the pouch']]},
     tulsi: {name:'Tulsi', kind:'Herbal Drink', ill:'i-tulsi', col:'c-green', accent:'#1F4A33',
-            note:'Holy basil, earthy.', shot:'sachet-tulsi.jpg',
-            gallery:[['energy-tulsi.jpg','A cup of tulsi tea with fresh leaves'],['sachet-tulsi.jpg','Tulsi sachet']]},
+            note:'Holy basil, earthy.', shot:'amz-tulsi-1.jpg',
+            gallery:[['energy-tulsi.jpg','A cup of tulsi tea with fresh leaves'],['amz-tulsi-1.jpg','Tulsi herbal drink 50 g pouch'],['amz-tulsi-2.jpg','Tulsi: 50 g pouch, 50 cups, 1 g per cup'],['amz-tulsi-4.jpg','Ready in a minute: 1 g, 150 ml hot water, stir'],['amz-tulsi-6.jpg','A cup of Tulsi beside the pouch']]},
     lemon: {name:'Lemon', kind:'Herbal Drink', ill:'i-lemon', col:'c-green', accent:'#1F4A33',
-            note:'Plain and clean.', shot:'sachet-lemon.jpg',
-            gallery:[['energy-lemon.jpg','A cup of lemon tea with a cut lemon'],['ls-desk.jpg','A warm cup at the desk'],['sachet-lemon.jpg','Lemon sachet']]}
+            note:'Plain and clean.', shot:'amz-lemon-1.jpg',
+            gallery:[['energy-lemon.jpg','A cup of lemon tea with a cut lemon'],['ls-desk.jpg','A warm cup at the desk'],['amz-lemon-1.jpg','Lemon herbal drink 50 g pouch'],['amz-lemon-2.jpg','Lemon: 50 g pouch, 50 cups, 1 g per cup'],['amz-lemon-4.jpg','Ready in a minute: 1 g, 150 ml hot water, stir'],['amz-lemon-6.jpg','A cup of Lemon beside the pouch']]}
   },
   ingredients: [
     ['Protein', 'Soya protein isolate, pea protein, brown rice protein'],
@@ -78,14 +78,14 @@ var SF = {
       var numHtml = isP
         ? '<div class="nut"><h2 class="nut-h">Nutrition facts</h2><p class="nut-sub">Per 50 g serving.</p><table><tbody>'+
             nut.map(function(r){ var sub = /Total sugars|Added|Saturated/.test(r[0]); return '<tr'+(sub?' class="sub"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'; }).join('')+'</tbody></table></div>'
-        : '<ul class="pdp-nums">'+[['1 g','sachet'],['150 ml','hot water'],['1 min','to make']].map(function(n){return '<li><b>'+n[0]+'</b><span>'+n[1]+'</span></li>';}).join('')+'</ul>';
+        : '<ul class="pdp-nums">'+[['50 g','pouch'],['1 g','per cup'],['150 ml','hot water']].map(function(n){return '<li><b>'+n[0]+'</b><span>'+n[1]+'</span></li>';}).join('')+'</ul>';
       var acc = function(t, body){ return '<details class="pacc"><summary>'+t+'</summary><div class="pacc-b">'+body+'</div></details>'; };
       var storage = acc('Storage','<p>Store in a cool and dry place, away from direct sunlight and moisture. Keep out of reach of children.</p>');
       var accs = isP
         ? acc('Ingredients','<p>Soya Protein Isolate, Pea Protein, Soy Fat Powder [Soy Oil, Maltodextrin, Sodium Caseinate, Stabilizer (INS 340(ii)), Emulsifier (INS 471), Anti-oxidant (INS 304)], Maltodextrin, Soya Fiber, Brown Rice Protein, Nature Identical Flavouring Substances, FOS, Minerals, Garcinia Cambogia, Curcumin, Vitamins, Cissus Quadrangularis Extract, Digestive Enzyme (α-amylase, protease, lipase, cellulase and lactase), Sweeteners (INS 955 &amp; INS 950).</p>') +
           acc('How to use','<p>Add 50 g to 250 ml water and stir well until fully dissolved. Drink straight away.</p><p>One serving a day. Recommended as a one meal replacement. Do not exceed the recommended daily usage.</p>') +
           acc('Allergens and safety','<p>Contains soy and milk (sodium caseinate). Made in a facility that also handles wheat, milk, oats and nuts. Plant protein, not whey.</p><p>Not to be used by pregnant, nursing and lactating women, children under 5, adolescents or the elderly, except when medically advised by a physician, certified dietitian or nutrition professional.</p>') + storage
-        : acc('How to use','<p>Empty one 1 g sachet into 150 ml hot water. Stir, give it a minute, then sip.</p>') + storage;
+        : acc('How to use','<p>Add 1 g to 150 ml hot water. Stir, give it a minute, then sip.</p>') + storage;
       var detail = '';
       pdp.innerHTML =
         '<div class="wrap pdp-grid">'+
