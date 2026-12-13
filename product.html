@@ -1,316 +1,128 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Product — StraightFrwd</title><link rel="stylesheet" href="assets/style.css?v=1793802622"></head><body>
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | StraightFrwd</title>
+<meta name="description" content="StraightFrwd product details: tasting notes, nutrition, ingredients and how to make it.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1797163768">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/logo.js"></script>
+</head>
+<body class="pg-product">
 
-<div class="wrap pdp">
-  <div class="gallery">
-    <div class="pgal" id="pgal" hidden>
-      <div class="rail" id="rail"></div>
-      <div class="mainwrap">
-        <button class="main" id="zoomBtn" aria-label="Open image larger"><img id="heroImg" src="assets/img/pack-choc.jpg" alt=""></button>
-        <figcaption class="shotcap" id="shotCap" hidden></figcaption>
-      </div>
-    </div>
-    <div id="shot"></div>
+<!-- ===== Ingredient illustration library (hand-drawn line style) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+  <!-- soya beans -->
+  <symbol id="i-soya" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M22 92c10-30 28-52 62-66" /><path pathLength="1" d="M30 76c-12-4-16-14-12-24 10 2 15 12 12 24zM46 58c-12-6-14-17-8-26 10 4 13 15 8 26zM63 43c-10-8-10-19-2-26 9 6 9 17 2 26z" fill="var(--leaf)" fill-opacity=".25"/>
+    <path pathLength="1" d="M70 70c8-8 22-8 28 0s0 22-14 22-22-14-14-22z" fill="var(--tan)" fill-opacity=".6"/><path pathLength="1" d="M78 76c4-3 9-3 12 0"/>
+    <ellipse cx="52" cy="96" rx="11" ry="8" fill="var(--tan)" fill-opacity=".6"/><path pathLength="1" d="M47 94c3-2 6-2 9 0"/></g></symbol>
+  <!-- pea pod -->
+  <symbol id="i-pea" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M14 70c20-24 58-40 94-34-14 30-54 52-94 34z" fill="var(--leaf)" fill-opacity=".22"/>
+    <path pathLength="1" d="M18 70c26 4 58-8 86-32"/><circle cx="40" cy="62" r="8" fill="var(--lime)" fill-opacity=".5"/><circle cx="58" cy="56" r="9" fill="var(--lime)" fill-opacity=".5"/><circle cx="77" cy="48" r="8" fill="var(--lime)" fill-opacity=".5"/>
+    <path pathLength="1" d="M108 36c4-8 2-16-4-20M104 30c6 0 9-4 10-8"/></g></symbol>
+  <!-- brown rice -->
+  <symbol id="i-rice" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 108c0-30-4-60-16-88"/><path pathLength="1" d="M48 34c-12-2-16 8-12 14 8-2 13-8 12-14zM52 52c-12 0-14 10-10 15 8-3 12-9 10-15zM55 70c-11 1-13 11-8 15 8-3 11-9 8-15zM46 26c8-6 16-2 16 6-8 2-14-1-16-6zM51 44c9-5 16 0 15 8-8 1-14-3-15-8zM55 62c9-4 15 2 13 9-8 0-13-4-13-9z" fill="var(--tan)" fill-opacity=".65"/>
+    <ellipse cx="86" cy="96" rx="6" ry="10" transform="rotate(30 86 96)" fill="var(--tan)" fill-opacity=".65"/><ellipse cx="100" cy="88" rx="5" ry="9" transform="rotate(-20 100 88)" fill="var(--tan)" fill-opacity=".65"/></g></symbol>
+  <!-- cocoa pod -->
+  <symbol id="i-cocoa" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 14c22 10 36 40 30 66-4 18-18 28-30 28s-26-10-30-28c-6-26 8-56 30-66z" fill="var(--orange)" fill-opacity=".35"/>
+    <path pathLength="1" d="M60 16c-6 24-6 62 0 90M60 16c6 24 6 62 0 90M44 26c-8 24-6 56 6 78M76 26c8 24 6 56-6 78"/>
+    <path pathLength="1" d="M60 14c-2-6 0-10 4-12"/><path pathLength="1" d="M100 98c8-4 14 0 14 6-6 4-12 2-14-6zM96 110c6 0 9 4 8 8"/></g></symbol>
+  <!-- mango -->
+  <symbol id="i-mango" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M46 24C70 18 92 40 94 68C96 94 80 114 61 113C49 112 45 104 47 96C49 86 39 84 33 74C23 57 26 30 46 24Z" fill="var(--orange)" fill-opacity=".75"/>
+    <path pathLength="1" d="M46 24C60 21 74 28 82 40C70 36 56 38 44 46C36 40 38 28 46 24Z" fill="var(--lime)" fill-opacity=".55" stroke="none"/>
+    <path pathLength="1" d="M76 56C84 66 86 80 82 92" opacity=".5"/>
+    <path pathLength="1" d="M50 24c0-6 2-11 6-14"/>
+    <path pathLength="1" d="M56 10c10-8 30-10 44-2-10 9-30 11-44 2z" fill="var(--leaf)" fill-opacity=".35"/><path pathLength="1" d="M58 10c12-2 26-3 40-2"/></g></symbol>
+  <!-- kulfi -->
+  <symbol id="i-kulfi" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M42 22c0-8 36-8 36 0l-4 62c0 4-28 4-28 0z" fill="var(--cream2)"/>
+    <path pathLength="1" d="M56 86l2 26h4l2-26" fill="var(--tan)" fill-opacity=".7"/>
+    <path pathLength="1" d="M48 40c8 3 16 3 24 0M47 58c9 3 17 3 26 0" opacity=".55"/>
+    <ellipse cx="54" cy="30" rx="3" ry="5" fill="var(--lime)" fill-opacity=".7"/><ellipse cx="66" cy="48" rx="3" ry="5" transform="rotate(30 66 48)" fill="var(--lime)" fill-opacity=".7"/><ellipse cx="54" cy="68" rx="3" ry="5" transform="rotate(-20 54 68)" fill="var(--lime)" fill-opacity=".7"/>
+    <path pathLength="1" d="M92 36c6-6 14-4 16 2-6 6-12 6-16-2zM98 30c2 8 2 14 0 20" /></g></symbol>
+  <!-- cardamom -->
+  <symbol id="i-cardamom" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M30 80c-6-24 10-50 34-54 4 22-10 50-34 54z" fill="var(--lime)" fill-opacity=".35"/><path pathLength="1" d="M32 78c10-16 20-32 30-50M40 64c4-12 12-24 20-34" opacity=".6"/>
+    <path pathLength="1" d="M70 98c-2-18 12-34 30-34 0 16-12 32-30 34z" fill="var(--lime)" fill-opacity=".35"/><path pathLength="1" d="M72 96c8-10 16-20 26-30"/></g></symbol>
+  <!-- tulsi -->
+  <symbol id="i-tulsi" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 112c0-30 2-62 0-96"/>
+    <path pathLength="1" d="M60 86c-18 2-30-8-32-20 16-2 28 6 32 20zM60 86c18 2 30-8 32-20-16-2-28 6-32 20zM60 58c-14 0-24-8-26-18 14-2 24 6 26 18zM60 58c14 0 24-8 26-18-14-2-24 6-26 18z" fill="var(--leaf)" fill-opacity=".3"/>
+    <path pathLength="1" d="M60 32c-6-4-6-12 0-18 6 6 6 14 0 18z" fill="var(--lime)" fill-opacity=".5"/></g></symbol>
+  <!-- lemon -->
+  <symbol id="i-lemon" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M18 60c0-22 16-36 38-36 20 0 34 14 36 36-2 22-16 36-36 36-22 0-38-14-38-36z" fill="var(--lime)" fill-opacity=".35"/><path pathLength="1" d="M92 58c6 0 10 2 12 4M18 62c-4 0-8 0-10 2"/>
+    <circle cx="86" cy="94" r="20" fill="var(--cream2)"/><circle cx="86" cy="94" r="14"/><path pathLength="1" d="M86 80v28M72 94h28M76 84l20 20M96 84l-20 20" opacity=".55"/></g></symbol>
+  <!-- ginger -->
+  <symbol id="i-ginger" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M14 76c6-10 18-12 26-8 2-10 12-16 22-12 4-10 18-14 26-6 10-4 20 4 18 14-2 12-14 14-22 12-6 10-18 12-26 8-6 10-20 14-30 8s-18-8-14-16z" fill="var(--orange)" fill-opacity=".3"/>
+    <path pathLength="1" d="M40 68c4 4 10 6 16 4M62 56c2 4 6 8 12 8M30 82c4 0 8-2 10-6" opacity=".6"/><path pathLength="1" d="M62 56c-2-10 2-18 8-22M88 50c2-8 6-12 12-14"/></g></symbol>
+  <!-- saffron -->
+  <symbol id="i-saffron" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 60C50 40 30 34 22 38c4 14 22 22 38 22zM60 60c10-20 30-26 38-22-4 14-22 22-38 22zM60 60c-8-22-2-40 0-46 4 8 8 26 0 46z" fill="#b48ad1" fill-opacity=".3"/>
+    <path pathLength="1" d="M60 60c-4 14-10 30-16 46M60 60c2 16 0 32-2 48M60 60c6 14 14 28 22 40" stroke="var(--terra)"/>
+    <path pathLength="1" d="M60 60v12" /></g></symbol>
+  <!-- kahwa cup -->
+  <symbol id="i-kahwa" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M22 58h66c0 24-12 40-33 40S22 82 22 58z" fill="var(--orange)" fill-opacity=".3"/><path pathLength="1" d="M88 64c12-2 18 4 16 12-2 8-12 10-18 6"/>
+    <path pathLength="1" d="M14 104c20 6 66 6 86 0"/><path pathLength="1" d="M26 58c10 4 50 4 60 0" opacity=".6"/>
+    <path pathLength="1" class="steam" d="M42 46c-6-8 6-12 0-22M56 44c-6-8 6-12 0-24M70 46c-6-8 6-12 0-22"/></g></symbol>
+  <!-- pistachio / almond -->
+  <symbol id="i-nut" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M30 60c-4-22 14-38 34-34 16 4 20 22 10 36-12 16-40 20-44-2z" fill="var(--tan)" fill-opacity=".6"/><path pathLength="1" d="M40 62c8-6 18-16 24-28" opacity=".6"/>
+    <path pathLength="1" d="M72 96c0-14 12-22 24-18 4 12-8 22-24 18z" fill="var(--lime)" fill-opacity=".45"/></g></symbol>
+  <!-- doodles -->
+  <symbol id="d-arrow" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6 10c20 34 60 44 98 30"/><path pathLength="1" d="M90 30l14 10-16 8"/></g></symbol>
+  <symbol id="d-star" viewBox="0 0 40 40"><path pathLength="1" d="M20 4c1 10 6 15 16 16-10 1-15 6-16 16-1-10-6-15-16-16 10-1 15-6 16-16z" fill="currentColor"/></symbol>
+  <symbol id="d-under" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="1" d="M4 14c50-8 120-12 200-8 30 2 60 4 92-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top" data-chrome="header">
+  <div class="wrap nav-in nojs-nav">
+    <a class="brand" href="index.html">StraightFrwd</a>
+    <nav class="nav-links" aria-label="Main"><a href="products.html">Products</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a></nav>
   </div>
-  <div>
-    <div class="eyebrow" id="range">Daily Protein</div>
-    <h1 style="font-size:clamp(34px,4.4vw,52px)" id="title">Chocolate</h1>
-    <p class="lede" style="font-size:18px" id="blurb"></p>
+</header>
 
-    <div class="statrow" id="statrow"></div>
-
-    <div class="buyblock">
-      <h4 class="buylabel">Where to buy</h4>
-      <div class="retailers" id="pdpBuy"></div>
-    </div>
-
-    <div id="sizeBlock">
-      <h4 style="font:800 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;margin:0 0 0">Size</h4>
-      <div class="swatches" id="sz"></div>
-    </div>
-    <h4 style="font:800 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;margin:0 0 0">Flavour</h4>
-    <div class="swatches" id="sw"></div>
-
-    <ul class="ticks" id="ticks"></ul>
-
-    <h3 style="margin-top:8px">Pack sizes</h3>
-    <dl class="spec" id="sizes"></dl>
-
-    <h3 style="margin-top:34px">How to make it</h3>
-    <p style="font-size:15.5px;opacity:.8" id="how"></p>
-
-    <div id="nutriBlock">
-      <h3 style="margin-top:34px">Nutrition</h3>
-      <table class="nutri">
-        <tr><th>Nutrition</th><th>Per 50 g serving</th><th>Per 100 g</th></tr>
-        <tr class="key"><td>Protein</td><td>22.5 g</td><td>45 g</td></tr>
-        <tr><td>Energy</td><td>200.3 kcal</td><td>400.6 kcal</td></tr>
-        <tr><td>Carbohydrate</td><td>13 g</td><td>26 g</td></tr>
-        <tr><td>&nbsp;&nbsp;Total sugars</td><td>1.12 g</td><td>2.23 g</td></tr>
-        <tr><td>&nbsp;&nbsp;Added sugars</td><td>0 g</td><td>0 g</td></tr>
-        <tr><td>Dietary fibre</td><td>4.4 g</td><td>8.8 g</td></tr>
-        <tr><td>&nbsp;&nbsp;of which FOS</td><td>1 g</td><td>2 g</td></tr>
-        <tr><td>Total fat</td><td>5.5 g</td><td>11 g</td></tr>
-        <tr><td>&nbsp;&nbsp;Saturated</td><td>1.36 g</td><td>2.71 g</td></tr>
-        <tr><td>&nbsp;&nbsp;Trans fat</td><td>0.0125 g</td><td>0.05 g</td></tr>
-        <tr><td>Sodium</td><td>175 mg</td><td>350 mg</td></tr>
-      </table>
-      <p style="font-size:13px;opacity:.6;margin-top:12px">The pack panel is headed &ldquo;Serving Size: 50 g&rdquo; and is the same on all three flavours. Full vitamin and mineral breakdown on <a href="science.html">What&rsquo;s Inside</a>.</p>
-
-      <h3 style="margin-top:34px">What it is made of</h3>
-      <p style="font-size:14px;opacity:.65;margin:0 0 18px">In the order the label declares them. Exact percentages are not published on the pack, so we have not put any here.</p>
-      <div class="comp" id="comp"></div>
-
-      <h3 style="margin-top:34px">What is not in it</h3>
-      <div class="notin" id="notin"></div>
-
-      <h3 style="margin-top:34px">Full ingredient list</h3>
-      <p style="font-size:15.5px;opacity:.8" id="ing"></p>
-      <p style="font-size:13px;opacity:.6" id="alg"></p>
-
-      <div class="panel" style="margin-top:28px;padding:26px">
-        <h3 style="margin-bottom:6px">Recommended as a one meal replacement</h3>
-        <p style="font-size:15.5px;opacity:.8;margin:0 0 10px">1 serving a day, or as directed by a physician, certified dietitian or nutritional professional. Not to exceed the recommended daily usage.</p>
-        <p style="font-size:13.5px;opacity:.75;margin:0 0 10px">Not to be used by pregnant, nursing and lactating women, children under 5, adolescents or the elderly, except when medically advised.</p>
-        <p style="font-size:13px;opacity:.6;margin:0">Not intended to treat, cure, mitigate or prevent any specific disease, disorder or condition. For oral consumption only.</p>
-      </div>
-    </div>
-
+<main id="main">
+<section class="pdp" id="pdp" aria-live="polite">
+  <noscript><div class="wrap"><p class="lead">This page needs JavaScript to show a product. <a href="products.html">See all products</a>.</p></div></noscript>
+</section>
+<section class="others">
+  <div class="wrap">
+    <div class="sec-head"><p class="hand kicker">while you're here</p><h2>You may also like</h2></div>
+    <div class="other-list" id="others"></div>
   </div>
-</div>
+</section>
+</main>
 
-<section class="sec tight"><div class="wrap">
-  <div class="pstrip"><div class="run" id="pstrip"></div></div>
-</div></section>
-
-<section class="sec tight" id="howSec"><div class="wrap">
-  <div class="eyebrow">How to make it</div>
-  <h2 style="font-size:32px;margin-bottom:34px">Three steps, thirty seconds.</h2>
-  <ol class="howrow">
-    <li><h3>Measure 50 g</h3><p>One serving, straight into the glass.</p></li>
-    <li><h3>250 ml water</h3><p>Water, not milk. The mix carries its own fat powder, so it goes creamy on its own.</p></li>
-    <li><h3>Stir and drink</h3><p>Stir until nothing sits at the bottom, then drink it immediately after preparation.</p></li>
-  </ol>
-</div></section>
-
-<section class="sec tight" id="lsSec"><div class="wrap">
-  <div class="eyebrow">When people drink it</div>
-  <h2 style="font-size:32px;margin-bottom:30px">Three times a day it earns its place.</h2>
-  <div class="lsrow">
-    <div class="lscard">
-      <img src="assets/img/lsp-morning.jpg" alt="A Daily Protein sachet beside a mixed shake on a kitchen counter">
-      <div class="c"><span class="when">Morning</span><b>Breakfast you can carry</b>
-        <span class="d">Thirty seconds at the counter on the days there is no time to cook.</span></div>
-    </div>
-    <div class="lscard">
-      <img src="assets/img/lsp-gym.jpg" alt="A Daily Protein sachet on a gym bench with a shaker and towel">
-      <div class="c"><span class="when">After training</span><b>Straight from the shaker</b>
-        <span class="d">Water and a scoop. Nothing to chill, nothing to blend.</span></div>
-    </div>
-    <div class="lscard">
-      <img src="assets/img/lsp-herbal.jpg" alt="A Herbal Drink sachet beside a cup of saffron tea on a desk">
-      <div class="c"><span class="when">Afternoon</span><b>The four o&rsquo;clock gap</b>
-        <span class="d">A herbal sachet in hot water when a fourth coffee is not the answer.</span></div>
-    </div>
+<footer class="foot" data-chrome="footer">
+  <div class="wrap">
+    <p>StraightFrwd. Nutrition, Made Easy.</p>
+    <p><a href="tel:+919672227666">+91 96722 27666</a> · <a href="https://wa.me/919057119000" target="_blank" rel="noopener">WhatsApp 90571 19000</a> · <a href="mailto:care@straightfrwd.com">care@straightfrwd.com</a> · <a href="privacy.html">Privacy</a></p>
   </div>
-</div></section>
+</footer>
 
-<section class="sec tight" id="infoSec"><div class="wrap">
-  <div class="eyebrow">Product information</div>
-  <h2 style="font-size:32px;margin-bottom:28px">The detail, in full.</h2>
-  <div class="slidestack" id="slideStack"></div>
-</div></section>
-
-<section class="sec tight" id="cmpSec"><div class="wrap">
-  <div class="eyebrow">How it compares</div>
-  <h2 style="font-size:32px;margin-bottom:10px">What you usually have to dig for.</h2>
-  <p style="opacity:.72;margin:0 0 26px;max-width:58ch">Every figure below is printed on our pack. We have left the other column blank rather than put words in anyone else&rsquo;s mouth.</p>
-  <div class="tablewrap"><table class="compare">
-    <thead><tr><th>Per 50 g serving</th><th>StraightFrwd Daily Protein</th><th>Typical pack</th></tr></thead>
-    <tbody>
-      <tr><td>Protein</td><td class="y">22.5 g</td><td style="opacity:.5">Check the back</td></tr>
-      <tr><td>Dietary fibre</td><td class="y">4.4 g, 1 g of it FOS</td><td style="opacity:.5">Rarely stated</td></tr>
-      <tr><td>Added sugar</td><td class="y">0 g</td><td style="opacity:.5">Check the back</td></tr>
-      <tr><td>Sweetener named on front</td><td class="y">Yes — sucralose, acesulfame K</td><td style="opacity:.5">Usually not</td></tr>
-      <tr><td>Botanicals with amounts</td><td class="y">Garcinia 416.67 mg, Cissus 75 mg</td><td style="opacity:.5">&ldquo;Proprietary blend&rdquo;</td></tr>
-      <tr><td>Same formula in every flavour</td><td class="y">Yes</td><td style="opacity:.5">Varies</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="sec tight" id="pairSec"><div class="wrap">
-  <div class="eyebrow">Goes with</div>
-  <h2 style="font-size:32px;margin-bottom:28px">The rest of the shelf.</h2>
-  <div class="pairs" id="pairs"></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2 style="font-size:30px;margin-bottom:26px" id="moreTitle">The rest of the range</h2>
-  <div class="grid3" id="more"></div>
-</div></section>
-
-<script src="assets/app.js?v=1793802622"></script><script>
-chrome('products.html');
-
-
-const ENERGY_TICKS = [
-  'One 1 g sachet per cup',
-  'Brewed in hot water, no milk needed',
-  'Vegetarian',
-  'Individually sealed — keeps in a desk drawer'
-];
-
-let cur = PROTEIN[0];
-
-function paint(){
-  const protein = isProtein(cur.id);
-  const set = protein ? PROTEIN : ENERGY;
-
-  const gal = (cur.gallery || [cur.shot]).map(g => typeof g === 'string' ? {img:g} : g);
-  document.getElementById('pgal').hidden = !cur.real;
-  document.getElementById('rail').innerHTML = gal.map((g,n)=>
-    `<button aria-current="${n===0}" aria-label="${g.k ? g.k + ' ' + g.t : 'Product photo ' + (n+1)}" onclick="showShot(${n})">
-       <img src="assets/img/${g.img}.jpg" alt="">${g.k ? '<i class="tmark"></i>' : ''}</button>`).join('');
-  window.__gal = gal;
-  showShot(0);
-  // real renders exist for the protein packs, so show those instead of the CSS packshot
-  document.getElementById('shot').hidden = !!cur.real;
-  document.getElementById('shot').innerHTML = cur.real ? '' : packshot(cur,{cls:'packshot'});
-  document.getElementById('range').textContent = protein ? `${cur.sachet_g} g sachet \u00b7 1 kg pack` : '1 g sachet';
-  document.getElementById('title').textContent = fullName(cur);
-  document.getElementById('blurb').textContent = protein
-    ? `${cur.note} Mixes in plain water with a spoon.`
-    : cur.note;
-  document.getElementById('sizeBlock').hidden = !protein;
-  if(protein){
-    const sizes = [['sachet', `${cur.sachet_g} g sachet`], ['kilo', '1 kg pack']];
-    if(!window.__size) window.__size = 'sachet';
-    document.getElementById('sz').innerHTML = sizes.map(([k,l]) =>
-      `<button class="sw" aria-pressed="${k===window.__size}" onclick="window.__size='${k}';pick('${cur.id}')">${l}</button>`).join('');
-  }
-  document.getElementById('sw').innerHTML = set.map(p =>
-    `<button class="sw" aria-pressed="${p.id===cur.id}" onclick="pick('${p.id}')">${p.name}</button>`).join('');
-  document.getElementById('ticks').innerHTML =
-    (protein ? LABEL.claims : ENERGY_TICKS).map(t=>`<li>${t}</li>`).join('');
-  document.getElementById('sizes').innerHTML = protein
-    ? `<dt>${cur.sachet_g} g sachet</dt><dd>Single-serve</dd>`
-      + '<dt>1 kg pack</dt><dd>20 servings of 50 g</dd>'
-    : '<dt>1 g sachet</dt><dd>One cup</dd>';
-  document.getElementById('how').textContent = protein
-    ? LABEL.howTo
-    : 'Add one 1 g sachet to 150 ml of hot water and stir. Drink it while it is hot.';
-  document.getElementById('statrow').innerHTML = protein
-    ? `<div><b>${(cur.sachet_g*0.45).toFixed(1).replace(/\.0$/,'')} g</b><span>${window.__size==='kilo' ? 'Protein per 50 g serving · 20 per pack' : `Protein per ${cur.sachet_g} g sachet`}</span></div>
-       <div><b>${(cur.sachet_g*0.088).toFixed(1).replace(/\.0$/,'')} g</b><span>Dietary fibre</span></div>
-       <div><b>0 g</b><span>Added sugar</span></div>`
-    : `<div><b>1 g</b><span>One sachet</span></div>
-       <div><b>150 ml</b><span>Hot water</span></div>
-       <div><b>4</b><span>Flavours</span></div>`;
-  if(protein){
-    document.getElementById('comp').innerHTML = COMPOSITION.map((c,n)=>
-      `<div class="row"><span class="nm">${c.name}</span><span class="ord">${String(n+1).padStart(2,'0')}</span></div>`).join('');
-    document.getElementById('notin').innerHTML = NOT_IN_IT.map(t=>`<span>${t}</span>`).join('');
-    document.getElementById('ing').innerHTML = LABEL.ingredients;
-    document.getElementById('alg').textContent = LABEL.allergen;
-  }
-  document.getElementById('nutriBlock').hidden = !protein;
-  const rest = set.filter(p => p.id !== cur.id);
-  document.getElementById('moreTitle').textContent =
-    protein ? 'The other protein flavours' : 'The other herbal drinks';
-  document.getElementById('more').innerHTML = rest.map(card).join('');
-  document.getElementById('pairs').innerHTML = ENERGY.map(e =>
-    `<a class="pair" href="product.html#${e.id}"><img src="assets/img/${e.shot}.jpg" alt="">
-       <div><b>${e.name}</b><span>Herbal Drink · 1 g sachet</span></div></a>`).join('');
-  ['howSec','cmpSec','infoSec'].forEach(id => document.getElementById(id).hidden = !protein);
-  // the generated marketing slides, shown large rather than hidden behind a thumbnail
-  const stack = gal.map(g => g.img).filter(n => n.startsWith('slide-'));
-  document.getElementById('slideStack').innerHTML = stack.map(n =>
-    `<img src="assets/img/${n}.jpg" alt="" loading="lazy">`).join('');
-  document.getElementById('more').className = rest.length > 2 ? 'grid3' : 'grid2';
-  document.title = `${fullName(cur)} | StraightFrwd`;
-}
-
-function showShot(n){
-  const g = window.__gal[n];
-  document.getElementById('heroImg').src = `assets/img/${g.img}.jpg`;
-  const cap = document.getElementById('shotCap');
-  if (g.k) {
-    cap.hidden = false;
-    cap.innerHTML = `<b>${g.k}</b><em>${g.t}</em><span>${g.d}</span>`;
-  } else {
-    cap.hidden = true;
-  }
-  [...document.querySelectorAll('#rail button')].forEach((b,k)=>b.setAttribute('aria-current', String(k===n)));
-}
-
-function pick(id){
-  cur = ALL.find(p=>p.id===id) || PROTEIN[0];
-  history.replaceState(null,'','#'+cur.id);
-  paint(); window.scrollTo({top:0,behavior:'smooth'});
-}
-
-cur = ALL.find(p => p.id === location.hash.slice(1)) || PROTEIN[0];
-paint();
-
-// a card lower down the page links to #id on this same page, which fires hashchange
-// rather than a navigation — without this the click appeared to do nothing
-addEventListener('hashchange', () => {
-  const id = location.hash.slice(1).split('-').pop();
-  if (id && ALL.some(p => p.id === id) && id !== cur.id) pick(id);
-});
-
-document.getElementById('pstrip').innerHTML = Array(2).fill(
-  '<span>Plant protein</span><span>No added sugar</span><span>Vitamins &amp; minerals</span>'
-+ '<span>Digestive enzymes</span><span>Amounts on the pack</span><span>Nothing hidden on the label</span>').join('');
-document.getElementById('pdpBuy').innerHTML = buyRow();
-
-/* keep the thumbnail rail no taller than the main image, so the gallery panel never
-   grows a blank area under a short image */
-(function(){
-  const rail = document.getElementById('rail');
-  const main = document.querySelector('.pgal .mainwrap');
-  if(!rail || !main) return;
-  const sync = () => {
-    if (matchMedia('(max-width:820px)').matches) { rail.style.maxHeight = ''; return; }
-    const h = main.getBoundingClientRect().height;
-    if (h > 40) rail.style.maxHeight = Math.round(h) + 'px';
-  };
-  new ResizeObserver(sync).observe(main);
-  addEventListener('resize', sync);
-  sync();
-})();
-/* image zoom */
-const lb = document.createElement('div');
-lb.className = 'lightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.hidden = true;
-lb.innerHTML = '<button class="lbclose" aria-label="Close">&times;</button><img alt=""><button class="lbnav prev" aria-label="Previous">&#8249;</button><button class="lbnav next" aria-label="Next">&#8250;</button>';
-document.body.appendChild(lb);
-const lbImg = lb.querySelector('img');
-let lbIndex = 0, lastFocus = null;
-
-function openLb(n){
-  lbIndex = (n + window.__gal.length) % window.__gal.length;
-  lbImg.src = `assets/img/${window.__gal[lbIndex].img}.jpg`;
-  lastFocus = document.activeElement;
-  lb.hidden = false; document.body.style.overflow = 'hidden';
-  lb.querySelector('.lbclose').focus();
-}
-function closeLb(){
-  lb.hidden = true; document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
-}
-document.getElementById('zoomBtn').addEventListener('click', () => {
-  openLb(window.__gal.findIndex(g => g.img === document.getElementById('heroImg').getAttribute('src').split('/').pop().replace('.jpg','')));
-});
-lb.querySelector('.lbclose').addEventListener('click', closeLb);
-lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); openLb(lbIndex - 1); });
-lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); openLb(lbIndex + 1); });
-lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-addEventListener('keydown', e => {
-  if (lb.hidden) return;
-  if (e.key === 'Escape') closeLb();
-  if (e.key === 'ArrowRight') openLb(lbIndex + 1);
-  if (e.key === 'ArrowLeft') openLb(lbIndex - 1);
-});
-</script></body></html>
+<script src="assets/chrome.js?v=1797163768"></script>
+<script src="assets/main.js?v=1797163768"></script>
+</body>
+</html>

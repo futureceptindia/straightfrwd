@@ -1,210 +1,197 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>About — StraightFrwd</title><link rel="stylesheet" href="assets/style.css?v=1793802622">
-<style>
-/* ===== About page: local design system ===== */
-.ab{
-  --s-lg:118px;   /* major beat */
-  --s-md:74px;    /* normal */
-  --s-sm:48px;    /* tight, when two sections belong together */
-  --t-display:clamp(38px,5.4vw,66px);
-  --t-major:clamp(30px,4.2vw,50px);
-  --t-norm:clamp(26px,2.8vw,36px);
-  --t-minor:clamp(21px,2vw,25px);
-  --tint:#F2E9DD;
-}
-.ab section{padding:var(--s-md) 0}
-.ab .s-lg{padding:var(--s-lg) 0}
-.ab .s-sm{padding:var(--s-sm) 0}
-.ab .tint{background:var(--tint)}
-.ab h2{font-size:var(--t-norm);line-height:1.08;margin:0 0 18px}
-.ab h2.major{font-size:var(--t-major)}
-.ab h3{font-size:var(--t-minor)}
-.ab .col{max-width:820px}
-.ab p{font-size:17.5px;line-height:1.68}
-.ab .lede{font-size:19.5px;line-height:1.6}
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | StraightFrwd</title>
+<meta name="description" content="Why we started StraightFrwd, and what goes into every sachet.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1797163768">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/logo.js"></script>
+</head>
+<body class="pg-about">
 
-/* hero */
-.ab-hero{background:var(--paper-2);padding:72px 0 62px}
-.ab-hero h1{font-size:var(--t-display);line-height:1.02;margin:0}
+<!-- ===== Ingredient illustration library (hand-drawn line style) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+  <!-- soya beans -->
+  <symbol id="i-soya" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M22 92c10-30 28-52 62-66" /><path pathLength="1" d="M30 76c-12-4-16-14-12-24 10 2 15 12 12 24zM46 58c-12-6-14-17-8-26 10 4 13 15 8 26zM63 43c-10-8-10-19-2-26 9 6 9 17 2 26z" fill="var(--leaf)" fill-opacity=".25"/>
+    <path pathLength="1" d="M70 70c8-8 22-8 28 0s0 22-14 22-22-14-14-22z" fill="var(--tan)" fill-opacity=".6"/><path pathLength="1" d="M78 76c4-3 9-3 12 0"/>
+    <ellipse cx="52" cy="96" rx="11" ry="8" fill="var(--tan)" fill-opacity=".6"/><path pathLength="1" d="M47 94c3-2 6-2 9 0"/></g></symbol>
+  <!-- pea pod -->
+  <symbol id="i-pea" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M14 70c20-24 58-40 94-34-14 30-54 52-94 34z" fill="var(--leaf)" fill-opacity=".22"/>
+    <path pathLength="1" d="M18 70c26 4 58-8 86-32"/><circle cx="40" cy="62" r="8" fill="var(--lime)" fill-opacity=".5"/><circle cx="58" cy="56" r="9" fill="var(--lime)" fill-opacity=".5"/><circle cx="77" cy="48" r="8" fill="var(--lime)" fill-opacity=".5"/>
+    <path pathLength="1" d="M108 36c4-8 2-16-4-20M104 30c6 0 9-4 10-8"/></g></symbol>
+  <!-- brown rice -->
+  <symbol id="i-rice" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 108c0-30-4-60-16-88"/><path pathLength="1" d="M48 34c-12-2-16 8-12 14 8-2 13-8 12-14zM52 52c-12 0-14 10-10 15 8-3 12-9 10-15zM55 70c-11 1-13 11-8 15 8-3 11-9 8-15zM46 26c8-6 16-2 16 6-8 2-14-1-16-6zM51 44c9-5 16 0 15 8-8 1-14-3-15-8zM55 62c9-4 15 2 13 9-8 0-13-4-13-9z" fill="var(--tan)" fill-opacity=".65"/>
+    <ellipse cx="86" cy="96" rx="6" ry="10" transform="rotate(30 86 96)" fill="var(--tan)" fill-opacity=".65"/><ellipse cx="100" cy="88" rx="5" ry="9" transform="rotate(-20 100 88)" fill="var(--tan)" fill-opacity=".65"/></g></symbol>
+  <!-- cocoa pod -->
+  <symbol id="i-cocoa" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 14c22 10 36 40 30 66-4 18-18 28-30 28s-26-10-30-28c-6-26 8-56 30-66z" fill="var(--orange)" fill-opacity=".35"/>
+    <path pathLength="1" d="M60 16c-6 24-6 62 0 90M60 16c6 24 6 62 0 90M44 26c-8 24-6 56 6 78M76 26c8 24 6 56-6 78"/>
+    <path pathLength="1" d="M60 14c-2-6 0-10 4-12"/><path pathLength="1" d="M100 98c8-4 14 0 14 6-6 4-12 2-14-6zM96 110c6 0 9 4 8 8"/></g></symbol>
+  <!-- mango -->
+  <symbol id="i-mango" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M46 24C70 18 92 40 94 68C96 94 80 114 61 113C49 112 45 104 47 96C49 86 39 84 33 74C23 57 26 30 46 24Z" fill="var(--orange)" fill-opacity=".75"/>
+    <path pathLength="1" d="M46 24C60 21 74 28 82 40C70 36 56 38 44 46C36 40 38 28 46 24Z" fill="var(--lime)" fill-opacity=".55" stroke="none"/>
+    <path pathLength="1" d="M76 56C84 66 86 80 82 92" opacity=".5"/>
+    <path pathLength="1" d="M50 24c0-6 2-11 6-14"/>
+    <path pathLength="1" d="M56 10c10-8 30-10 44-2-10 9-30 11-44 2z" fill="var(--leaf)" fill-opacity=".35"/><path pathLength="1" d="M58 10c12-2 26-3 40-2"/></g></symbol>
+  <!-- kulfi -->
+  <symbol id="i-kulfi" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M42 22c0-8 36-8 36 0l-4 62c0 4-28 4-28 0z" fill="var(--cream2)"/>
+    <path pathLength="1" d="M56 86l2 26h4l2-26" fill="var(--tan)" fill-opacity=".7"/>
+    <path pathLength="1" d="M48 40c8 3 16 3 24 0M47 58c9 3 17 3 26 0" opacity=".55"/>
+    <ellipse cx="54" cy="30" rx="3" ry="5" fill="var(--lime)" fill-opacity=".7"/><ellipse cx="66" cy="48" rx="3" ry="5" transform="rotate(30 66 48)" fill="var(--lime)" fill-opacity=".7"/><ellipse cx="54" cy="68" rx="3" ry="5" transform="rotate(-20 54 68)" fill="var(--lime)" fill-opacity=".7"/>
+    <path pathLength="1" d="M92 36c6-6 14-4 16 2-6 6-12 6-16-2zM98 30c2 8 2 14 0 20" /></g></symbol>
+  <!-- cardamom -->
+  <symbol id="i-cardamom" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M30 80c-6-24 10-50 34-54 4 22-10 50-34 54z" fill="var(--lime)" fill-opacity=".35"/><path pathLength="1" d="M32 78c10-16 20-32 30-50M40 64c4-12 12-24 20-34" opacity=".6"/>
+    <path pathLength="1" d="M70 98c-2-18 12-34 30-34 0 16-12 32-30 34z" fill="var(--lime)" fill-opacity=".35"/><path pathLength="1" d="M72 96c8-10 16-20 26-30"/></g></symbol>
+  <!-- tulsi -->
+  <symbol id="i-tulsi" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 112c0-30 2-62 0-96"/>
+    <path pathLength="1" d="M60 86c-18 2-30-8-32-20 16-2 28 6 32 20zM60 86c18 2 30-8 32-20-16-2-28 6-32 20zM60 58c-14 0-24-8-26-18 14-2 24 6 26 18zM60 58c14 0 24-8 26-18-14-2-24 6-26 18z" fill="var(--leaf)" fill-opacity=".3"/>
+    <path pathLength="1" d="M60 32c-6-4-6-12 0-18 6 6 6 14 0 18z" fill="var(--lime)" fill-opacity=".5"/></g></symbol>
+  <!-- lemon -->
+  <symbol id="i-lemon" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M18 60c0-22 16-36 38-36 20 0 34 14 36 36-2 22-16 36-36 36-22 0-38-14-38-36z" fill="var(--lime)" fill-opacity=".35"/><path pathLength="1" d="M92 58c6 0 10 2 12 4M18 62c-4 0-8 0-10 2"/>
+    <circle cx="86" cy="94" r="20" fill="var(--cream2)"/><circle cx="86" cy="94" r="14"/><path pathLength="1" d="M86 80v28M72 94h28M76 84l20 20M96 84l-20 20" opacity=".55"/></g></symbol>
+  <!-- ginger -->
+  <symbol id="i-ginger" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M14 76c6-10 18-12 26-8 2-10 12-16 22-12 4-10 18-14 26-6 10-4 20 4 18 14-2 12-14 14-22 12-6 10-18 12-26 8-6 10-20 14-30 8s-18-8-14-16z" fill="var(--orange)" fill-opacity=".3"/>
+    <path pathLength="1" d="M40 68c4 4 10 6 16 4M62 56c2 4 6 8 12 8M30 82c4 0 8-2 10-6" opacity=".6"/><path pathLength="1" d="M62 56c-2-10 2-18 8-22M88 50c2-8 6-12 12-14"/></g></symbol>
+  <!-- saffron -->
+  <symbol id="i-saffron" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M60 60C50 40 30 34 22 38c4 14 22 22 38 22zM60 60c10-20 30-26 38-22-4 14-22 22-38 22zM60 60c-8-22-2-40 0-46 4 8 8 26 0 46z" fill="#b48ad1" fill-opacity=".3"/>
+    <path pathLength="1" d="M60 60c-4 14-10 30-16 46M60 60c2 16 0 32-2 48M60 60c6 14 14 28 22 40" stroke="var(--terra)"/>
+    <path pathLength="1" d="M60 60v12" /></g></symbol>
+  <!-- kahwa cup -->
+  <symbol id="i-kahwa" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M22 58h66c0 24-12 40-33 40S22 82 22 58z" fill="var(--orange)" fill-opacity=".3"/><path pathLength="1" d="M88 64c12-2 18 4 16 12-2 8-12 10-18 6"/>
+    <path pathLength="1" d="M14 104c20 6 66 6 86 0"/><path pathLength="1" d="M26 58c10 4 50 4 60 0" opacity=".6"/>
+    <path pathLength="1" class="steam" d="M42 46c-6-8 6-12 0-22M56 44c-6-8 6-12 0-24M70 46c-6-8 6-12 0-22"/></g></symbol>
+  <!-- pistachio / almond -->
+  <symbol id="i-nut" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M30 60c-4-22 14-38 34-34 16 4 20 22 10 36-12 16-40 20-44-2z" fill="var(--tan)" fill-opacity=".6"/><path pathLength="1" d="M40 62c8-6 18-16 24-28" opacity=".6"/>
+    <path pathLength="1" d="M72 96c0-14 12-22 24-18 4 12-8 22-24 18z" fill="var(--lime)" fill-opacity=".45"/></g></symbol>
+  <!-- doodles -->
+  <symbol id="d-arrow" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6 10c20 34 60 44 98 30"/><path pathLength="1" d="M90 30l14 10-16 8"/></g></symbol>
+  <symbol id="d-star" viewBox="0 0 40 40"><path pathLength="1" d="M20 4c1 10 6 15 16 16-10 1-15 6-16 16-1-10-6-15-16-16 10-1 15-6 16-16z" fill="currentColor"/></symbol>
+  <symbol id="d-under" viewBox="0 0 300 20" preserveAspectRatio="none"><path pathLength="1" d="M4 14c50-8 120-12 200-8 30 2 60 4 92-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
 
-/* full-bleed image band */
-.ab-band{height:clamp(300px,42vw,520px);overflow:hidden;border-radius:20px}
-.ab-band img{width:100%;height:100%;object-fit:cover;display:block}
+<div class="progress" aria-hidden="true"><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
 
-/* mission */
-.ab-mission{background:var(--brown);color:var(--tan-lt);border-radius:20px;padding:76px 60px}
-.ab-mission h2{color:#fff;font-size:var(--t-major);max-width:19ch;margin-bottom:24px}
-.ab-mission p{opacity:.86;max-width:56ch;margin:0 0 16px;font-size:18.5px}
-@media(max-width:700px){.ab-mission{padding:46px 26px}}
-
-/* split: image one side, text the other */
-.ab-split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
-.ab-split.rev > .ab-split-img{order:-1}
-.ab-split-img{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
-.ab-split-img img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:860px){.ab-split{grid-template-columns:1fr;gap:30px}.ab-split.rev > .ab-split-img{order:0}}
-
-/* one card system, used by values and certifications */
-.ab-cards{display:grid;gap:20px}
-.ab-cards.three{grid-template-columns:repeat(3,1fr)}
-.ab-cards.four{grid-template-columns:repeat(4,1fr)}
-.ab-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 26px}
-.ab-card .ic{display:grid;place-items:center;width:46px;height:46px;margin-bottom:18px;
-  border-radius:12px;background:rgba(174,93,64,.1);color:var(--brand)}
-.ab-card .ic svg{width:23px;height:23px;display:block}
-.ab-card .ic.veg{background:rgba(31,122,56,.1);color:#1f7a38}
-.ab-card h3{margin:0 0 9px}
-.ab-card p{margin:0;opacity:.74;font-size:15.5px;line-height:1.62}
-.ab-cards.four .ab-card{text-align:center}
-.ab-cards.four .ab-card .ic{margin:0 auto 16px}
-.ab-cards.four .ab-card h3{font-size:16.5px}
-.ab-cards.four .ab-card p{font-size:13.5px;line-height:1.5}
-@media(max-width:900px){.ab-cards.three,.ab-cards.four{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.ab-cards.three,.ab-cards.four{grid-template-columns:1fr}}
-
-/* numbers, contained */
-.ab-nums{background:var(--brown);color:#fff;border-radius:20px;padding:54px 44px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
-.ab-nums b{display:block;font:800 clamp(34px,4vw,54px)/1 var(--font-display);
-  color:var(--orange-lt);margin-bottom:10px}
-.ab-nums span{font-size:14.5px;opacity:.8;line-height:1.45}
-@media(max-width:760px){.ab-nums{grid-template-columns:1fr 1fr;gap:34px 20px;padding:40px 24px}}
-
-/* cta */
-.ab-cta{background:var(--orange);color:#fff;border-radius:20px;padding:64px 56px;
-  display:grid;grid-template-columns:1fr .92fr;gap:54px;align-items:center}
-.ab-cta h2{color:#fff;font-size:var(--t-major);margin:0 0 16px;max-width:14ch}
-.ab-cta p{max-width:46ch;margin:0 0 28px;opacity:.93;font-size:17.5px}
-.ab-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
-.ab-cta .fine{font-size:13.5px;opacity:.74;margin:24px 0 0;max-width:40ch}
-.ab-range{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
-.ab-range figure{margin:0}
-.ab-range img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:14px;
-  box-shadow:0 18px 34px rgba(0,0,0,.26)}
-.ab-range figcaption{font:800 11.5px/1 var(--font);letter-spacing:.13em;text-transform:uppercase;
-  color:rgba(255,255,255,.9);margin-top:12px;text-align:center}
-.ab-range figure:nth-child(1),.ab-range figure:nth-child(3){transform:translateY(22px)}
-@media(max-width:900px){
-  .ab-cta{grid-template-columns:1fr;gap:38px;padding:46px 26px 40px;text-align:center}
-  .ab-cta h2,.ab-cta p,.ab-cta .fine{max-width:100%;margin-left:auto;margin-right:auto}
-  .ab-cta-btns{justify-content:center}
-  .ab-range figure:nth-child(1),.ab-range figure:nth-child(3){transform:none}
-}
-</style></head><body>
-<div class="ab">
-
-<!-- hero -->
-<section class="ab-hero"><div class="wrap" style="max-width:880px">
-  <div class="eyebrow">About</div>
-  <h1>Twenty years<br>on one seed.</h1>
-  <p class="lede" style="margin-top:22px;max-width:52ch">Shiv Group has worked with soya since before most protein brands in India existed. StraightFrwd is the group&rsquo;s first pack of its own.</p>
-</div></section>
-
-<!-- plant bleed -->
-<section class="s-sm"><div class="wrap">
-  <div class="ab-band"><img src="assets/img/ab-plant.jpg" alt="The production floor"></div>
-</div></section>
-
-<!-- mission, major beat -->
-<section class="s-lg"><div class="wrap">
-  <div class="ab-mission">
-    <div class="eyebrow" style="color:var(--orange-lt)">Why we exist</div>
-    <h2>India does not eat enough protein, and the shelf is not helping.</h2>
-    <p>Most of what is sold as protein in this country is written for someone who already knows the vocabulary. Turn the tub around and the number on the front stops making sense.</p>
-    <p>We have spent over twenty years making the raw material. StraightFrwd is us making the finished thing, so that filling a protein gap costs one sachet, one spoon and thirty seconds.</p>
+<header class="nav" id="top" data-chrome="header">
+  <div class="wrap nav-in nojs-nav">
+    <a class="brand" href="index.html">StraightFrwd</a>
+    <nav class="nav-links" aria-label="Main"><a href="products.html">Products</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a></nav>
   </div>
-</div></section>
+</header>
 
-<!-- origin, tight pair with the seed section -->
-<section class="tint s-sm"><div class="wrap">
-  <div class="col">
-    <div class="eyebrow">The origin</div>
-    <h2>A manufacturer, first.</h2>
-    <p>StraightFrwd is a brand of Shiv Protein Private Limited, part of Shiv Group. The group has been in Indian manufacturing for over forty years. Twenty of those have gone into one ingredient.</p>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap ph-in">
+    <p class="hand kicker">about StraightFrwd</p>
+    <h1>Nutrition, <span class="ul">made easy.<svg aria-hidden="true"><use href="#d-under"/></svg></span></h1>
+    <p class="lead">Looking after your health, and the health of the people you love, should not feel like a second job.</p>
+    <svg data-par=".15" class="ill ph1 c-brown" aria-hidden="true"><use href="#i-soya"/></svg>
+    <svg data-par="-.12" class="ill ph2 c-green" aria-hidden="true"><use href="#i-pea"/></svg>
+    <svg data-par=".2" class="ill ph3 c-brown" aria-hidden="true"><use href="#i-rice"/></svg>
   </div>
-</div></section>
-
-<section class="tint"><div class="wrap">
-  <div class="ab-split">
+  <div class="wrap"><figure class="frame banner kb"><img src="assets/img/life-range.jpg" alt="Chocolate, Mango and Kulfi Daily Protein packs side by side"></figure></div>
+</section>
+<section class="ab-split">
+  <div class="wrap split">
     <div>
-      <div class="eyebrow">One ingredient, two decades</div>
-      <h2 class="major">The miracle seed.</h2>
-      <p>Soya has been the centre of the work for over twenty years. People here call it the miracle seed.</p>
-      <p>Twenty years on one ingredient teaches you things breadth does not. How the seed behaves after a poor crop year. Which process steps change the product and which only look like they do. A long memory of what went wrong, held by the people who were standing there when it did.</p>
-      <p>From humble beginnings to India&rsquo;s premier soya isolate producer, built on hardwork and innovation.</p>
+      <h2>A gap nobody notices.</h2>
+      <p>Even in homes where meals are cooked fresh and plates are full, a gap goes unnoticed. Most Indian diets fall short on daily protein. Turn to the supplement aisle and you meet intimidating tubs, chemical jargon, and a nagging question about what you can actually trust.</p>
+      <p>We created StraightFrwd to replace that noise with calm, everyday certainty.</p>
     </div>
-    <div class="ab-split-img"><img src="assets/img/ab-soya.jpg" alt="Raw soya beans"></div>
+    <figure class="frame tilt-r"><img src="assets/img/ls-morning.jpg" alt="A woman stirring her morning shake in a sunny kitchen" loading="lazy"></figure>
   </div>
-</div></section>
-
-<!-- where it is made, now carried by the lab image -->
-<section class="s-lg"><div class="wrap">
-  <div class="ab-split rev">
-    <div class="ab-split-img"><img src="assets/img/ab-lab.jpg" alt="A technician checking a batch in the research lab"></div>
+</section>
+<svg class="wave " viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v30H0z" fill="var(--tan-l)"/></svg>
+<section class="tint ab-who">
+  <div class="wrap split rev">
+    <figure class="frame tilt-l"><img src="assets/img/ab-band-trek.jpg" alt="A trekker on a forest trail" loading="lazy"></figure>
     <div>
-      <div class="eyebrow">Where it is made</div>
-      <h2 class="major">In our own facility,<br>in India.</h2>
-      <p>Own research labs. The group runs the plants itself, which is the difference between making a product and ordering one.</p>
-      <p>Every batch is checked before it leaves the building.</p>
+      <p class="hand kicker">who it is for</p>
+      <h2>Built for people who plan ahead.</h2>
+      <p>StraightFrwd is for those who do not wait for a wake-up call to start caring about their wellbeing. People who think in decades rather than crash diets.</p>
+      <p>The best nutrition is not the most complicated formula on the shelf. It is the habit you actually keep.</p>
     </div>
   </div>
-</div></section>
-
-<!-- numbers, contained and dark -->
-<section><div class="wrap">
-  <div class="ab-nums">
-    <div><b>40+</b><span>Years in Indian manufacturing</span></div>
-    <div><b>20+</b><span>Years working with soya</span></div>
-    <div><b>1st</b><span>Consumer brand of our own</span></div>
-    <div><b>4</b><span>Products at launch</span></div>
-  </div>
-</div></section>
-
-<!-- values -->
-<section class="tint s-lg"><div class="wrap">
-  <div class="eyebrow">What we hold to</div>
-  <h2 class="major" style="margin-bottom:36px">Three things, and we<br>do not move on them.</h2>
-  <div class="ab-cards three">
-    <div class="ab-card">
-      <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></i>
-      <h3>Nature and science</h3>
-      <p>Soya is a plant. What we do to it happens in our own labs, with instruments and people who read the output. Natural nutrition, validated by measurement.</p>
-    </div>
-    <div class="ab-card">
-      <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16l-1.5 17a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8z"/><path d="M8 8h8"/></svg></i>
-      <h3>Everyday ease</h3>
-      <p>A sachet, a spoon, a glass of plain water. Nutrition only works if you actually take it, and anything that needs planning gets abandoned by the second week.</p>
-    </div>
-    <div class="ab-card">
-      <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>
-      <h3>The long game</h3>
-      <p>Nobody fixes their protein intake in a fortnight. We would rather you drank this for ten years than took it seriously for ten days.</p>
+</section>
+<svg class="wave flip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v30H0z" fill="var(--tan-l)"/></svg>
+<section class="ab-three">
+  <div class="wrap">
+    <div class="sec-head"><p class="hand kicker">our philosophy</p><h2>Three simple commitments.</h2></div>
+    <div class="ing-row">
+      <article class="ing"><svg class="ill-lg c-green" aria-hidden="true"><use href="#i-tulsi"/></svg><h3>Nature and science</h3><p>Plant protein from soya, pea and brown rice, with dietary fibre, vitamins, minerals and digestive enzymes. Every one named on the pack, with its amount.</p></article>
+      <article class="ing"><svg class="ill-lg c-brown" aria-hidden="true"><use href="#i-kahwa"/></svg><h3>Everyday ease</h3><p>A pre-measured sachet, plain water and a spoon. No blender, no kitchen scale, no routine to learn.</p></article>
+      <article class="ing"><svg class="ill-lg c-brown" aria-hidden="true"><use href="#i-soya"/></svg><h3>Built for the long game</h3><p>Real health is built in the small, quiet choices you repeat every day, with no added sugar and a label you can read in full.</p></article>
     </div>
   </div>
-</div></section>
-
-<!-- cta -->
-<section class="s-sm" style="padding-bottom:var(--s-lg)"><div class="wrap">
-  <div class="ab-cta">
-    <div>
-      <div class="eyebrow" style="color:rgba(255,255,255,.78)">Start today</div>
-      <h2>Give your day the protein it is missing.</h2>
-      <p>Less effort than making chai, and one less thing to worry about at the end of the day.</p>
-      <div class="ab-cta-btns">
-        <a class="btn dark" href="products.html">Try now</a>
-        <a class="btn ghost" href="science.html">What&rsquo;s inside</a>
-      </div>
-      <p class="fine">Made in India, in our own facility. Licence 10013062000225.</p>
-    </div>
-    <div class="ab-range">
-      <figure><img src="assets/img/pack-choc.jpg" alt="Daily Protein Chocolate"><figcaption>Chocolate</figcaption></figure>
-      <figure><img src="assets/img/pack-mango.jpg" alt="Daily Protein Mango"><figcaption>Mango</figcaption></figure>
-      <figure><img src="assets/img/pack-kulfi.jpg" alt="Daily Protein Kulfi"><figcaption>Kulfi</figcaption></figure>
+</section>
+<svg hidden class="wave " viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v30H0z" fill="var(--brown)"/></svg>
+<section hidden class="how ab-roots">
+  <div class="wrap roots">
+        <div class="roots-big"><span class="big-num">20+</span><span>years working with soya</span></div>
+    <div class="roots-copy">
+      <p class="hand kicker">where we come from</p>
+      <h2>A new name, with decades behind it.</h2>
+      <p>For more than two decades our work has centred on one ingredient, soya, what the team here calls the miracle seed.</p>
+      <p>StraightFrwd is the first time we have brought that expertise directly to you and your family.</p>
     </div>
   </div>
-</div></section>
+</section>
+<svg hidden class="wave flip" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v30H0z" fill="var(--brown)"/></svg>
+<section class="ab-promise">
+  <div class="wrap promise">
+    <p class="hand kicker">our promise</p>
+    <h2>We want you to feel one thing. <span class="ul">Relaxed.<svg aria-hidden="true"><use href="#d-under"/></svg></span></h2>
+    <p>Relaxed because you know what is going into your body. Relaxed because closing your family's daily nutrition gap takes less than a minute. And relaxed because your long-term health is in your hands.</p>
+    <p class="hand sign">Simple, natural and straightforward.</p>
+    <figure class="frame promise-img kb"><img src="assets/img/ls-flatlay.jpg" alt="A glass of shake, a scoop of powder and a hand towel on a stone counter" loading="lazy"></figure>
+  </div>
+</section>
+<section class="close">
+  <div class="wrap close-in">
+    <svg class="ill c1 c-brown" aria-hidden="true"><use href="#i-cocoa"/></svg>
+    <svg class="ill c2 c-green" aria-hidden="true"><use href="#i-lemon"/></svg>
+    <svg class="ill c3 c-brown" aria-hidden="true"><use href="#i-kahwa"/></svg>
+    <svg class="ill c4 c-brown" aria-hidden="true"><use href="#i-mango"/></svg>
+    <p class="hand kicker">start today</p>
+    <h2>Give your day the protein it is missing.</h2>
+    <p class="sub">Less effort than making chai.</p>
+    <a class="btn btn-lg" href="products.html">See Our Products</a>
+  </div>
+</section>
+</main>
 
-</div>
-<script src="assets/app.js?v=1793802622"></script><script>chrome('about.html');</script></body></html>
+<footer class="foot" data-chrome="footer">
+  <div class="wrap">
+    <p>StraightFrwd. Nutrition, Made Easy.</p>
+    <p><a href="tel:+919672227666">+91 96722 27666</a> · <a href="https://wa.me/919057119000" target="_blank" rel="noopener">WhatsApp 90571 19000</a> · <a href="mailto:care@straightfrwd.com">care@straightfrwd.com</a> · <a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="assets/chrome.js?v=1797163768"></script>
+<script src="assets/main.js?v=1797163768"></script>
+</body>
+</html>
