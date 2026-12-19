@@ -1,4 +1,5 @@
 /* Retailer links: paste each listing URL here when it goes live; empty = shown as 'soon'. */
+var AMZ={choc:[['400 g','B0HVVF12DT'],['1 kg','B0HVVD3FXC']],mango:[['400 g','B0HVVHP61N'],['1 kg','B0HVTXK8WF']],kulfi:[['400 g','B0HVV9XTRZ'],['1 kg','B0HVTZHB58']],kahwa:[['','B0HVX25D2T']],tulsi:[['','B0HVWVYTDX']],ginger:[['','B0HVX3PQCC']],lemon:[['','B0HVX5HX2L']]};
 var STORES=[{name:'Amazon',url:''},{name:'Flipkart',url:''},{name:'Blinkit',url:''},{name:'Zepto',url:''},{name:'Swiggy Instamart',url:''}];
 /* StraightFrwd v6: shared behaviour + catalogue data */
 var SF = {
@@ -100,10 +101,10 @@ var SF = {
             '<p class="pdp-kind" style="--accent:'+p.accent+'">'+p.kind+'</p>'+
             '<p class="hand pdp-note">"'+p.note+'"</p>'+
             sizes +
-            '<div class="buy-on"><p class="buy-h">Buy on</p><div class="buy-row">'+STORES.map(function(st){
+            '<div class="buy-on"><p class="buy-h">Buy on</p><div class="buy-row">'+(AMZ[id]||[]).map(function(a){ return '<a class="store" href="https://www.amazon.in/dp/'+a[1]+'" target="_blank" rel="noopener">Amazon'+(a[0]?' <small>'+a[0]+'</small>':'')+' <span aria-hidden="true">&#x23E9;</span></a>'; }).join('')+STORES.filter(function(st){return st.name!=='Amazon'}).map(function(st){
                 return st.url ? '<a class="store" href="'+st.url+'" target="_blank" rel="noopener">'+st.name+' <span aria-hidden="true">&#x23E9;</span></a>'
                               : '<span class="store soon" title="Link coming soon">'+st.name+' <small>soon</small></span>';
-              }).join('')+'</div><p class="buy-note">Store links go live as each listing launches. Ratings and reviews will be on each app\'s listing.</p></div>'+
+              }).join('')+'</div><p class="buy-note">Other stores coming soon. Ratings and reviews are on each listing.</p></div>'+
             '<div class="pdp-cta"><a class="link-doodle" href="/products">All products</a></div>'+
             numHtml +
             '<div class="paccs">'+accs+'</div>'+
