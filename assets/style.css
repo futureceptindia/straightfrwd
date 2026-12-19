@@ -796,11 +796,13 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:700}
   .card .size{font-size:.75rem}
   .card .more{font-size:1.1rem;margin-top:2px}
   /* ingredient trio in one row */
-  .ing-row{display:grid!important;grid-template-columns:repeat(3,1fr)!important;overflow:visible!important;gap:8px!important;padding:0!important;margin:0!important}
+  .ing-row{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;gap:8px!important;padding:0!important;margin:0!important}
   .ing-row>*{flex:none!important;min-width:0}
   .inside .ill-lg{width:58px;height:58px;margin-bottom:4px}
   .inside .ing h3{font-size:.86rem;line-height:1.2}
-  .inside .ing p{display:none}
+  .inside .ing{display:grid;grid-template-columns:58px 1fr;column-gap:14px;text-align:left;align-items:center}
+  .inside .ing .ill-lg{grid-row:span 2}
+  .inside .ing p{font-size:.86rem;margin-top:2px}
   .extras{margin-top:18px}
 }
 @media (max-width:600px){.hero-facts span,.card .size{font-size:.8rem}}
